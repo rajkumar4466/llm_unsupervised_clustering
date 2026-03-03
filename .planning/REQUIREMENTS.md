@@ -62,8 +62,8 @@
 
 ### Workflow Orchestration
 
-- [ ] **ORCH-01**: LangGraph StateGraph defines typed state schema (PipelineState TypedDict) holding paths to all artifacts
-- [ ] **ORCH-02**: LangGraph nodes wrap each CrewAI agent, parsing task results back into state
+- [x] **ORCH-01**: LangGraph StateGraph defines typed state schema (PipelineState TypedDict) holding paths to all artifacts
+- [x] **ORCH-02**: LangGraph nodes wrap each CrewAI agent, parsing task results back into state
 - [ ] **ORCH-03**: LangGraph conditional edge routes back to clustering if silhouette score < threshold
 - [ ] **ORCH-04**: LangGraph pipeline runs end-to-end from data prep through inference
 - [ ] **ORCH-05**: LangGraph checkpoint-and-resume allows restarting from last successful node after interruption
@@ -108,8 +108,8 @@
 | DATA-04 | Phase 1 | Pending |
 | DATA-05 | Phase 1 | Pending |
 | AGENT-01 | Phase 1 | Pending |
-| ORCH-01 | Phase 1 | Pending |
-| ORCH-02 | Phase 1 | Pending |
+| ORCH-01 | Phase 1 | Complete (01-01) |
+| ORCH-02 | Phase 1 | Complete (01-01) |
 | TUNE-01 | Phase 2 | Pending |
 | TUNE-02 | Phase 2 | Pending |
 | TUNE-03 | Phase 2 | Pending |

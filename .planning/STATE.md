@@ -1,3 +1,16 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-03-03T21:09:32.715Z"
+progress:
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 11
+  completed_plans: 2
+---
+
 # Project State
 
 ## Project Reference
@@ -10,28 +23,28 @@ See: .planning/PROJECT.md (updated 2026-03-03)
 ## Current Position
 
 Phase: 1 of 4 (Foundation + Data Agent)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-03 — Roadmap revised from 6 phases to 4; agents built from Phase 1; HF Hub push added as DATA-05
+Plan: 2 of 3 in current phase
+Status: In progress
+Last activity: 2026-03-03 — Plan 01-02 complete: @tool-decorated data preprocessing functions with unit tests
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 17%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 2
+- Average duration: 3.5 min
+- Total execution time: 0.12 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-foundation-data-agent | 2 | 7 min | 3.5 min |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 5 min, 2 min
+- Trend: fast
 
 *Updated after each plan completion*
 
@@ -46,6 +59,11 @@ Recent decisions affecting current work:
 - [Roadmap v2]: Collapsed 6 phases to 4; agents are built from the start — each phase builds the CrewAI agent(s) and LangGraph node(s) for that phase's work, not retrofitted later
 - [Roadmap v2]: HuggingFace Hub push added as DATA-05 (new v1 requirement) — Phase 1 outputs to HF Hub so Colab can load_dataset() without manual file transfer
 - [Roadmap v2]: ORCH-03 and ORCH-05 (conditional routing, checkpoint-resume) moved from isolated Phase 6 into Phase 4 alongside inference
+- [01-01]: PipelineState TypedDict defines all Phase 1-4 fields upfront — TypedDict schema changes are breaking in LangGraph
+- [01-01]: build_graph() accepts optional data_prep_fn parameter for dependency injection, defaulting to stub
+- [01-01]: All Optional fields must be explicitly passed as None in graph.invoke() initial state — TypedDict has no runtime defaults
+- [Phase 01-foundation-data-agent]: Plain-function-core pattern: _private functions hold @tool logic, tested directly without CrewAI overhead
+- [Phase 01-foundation-data-agent]: Secondary 10-word-per-half filter in generate_contrastive_pairs ensures semantic richness of training pairs
 
 ### Pending Todos
 
@@ -59,5 +77,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Roadmap revised to 4 phases; ready to begin Phase 1 planning
+Stopped at: Completed 01-01-PLAN.md — LangGraph StateGraph scaffold complete
 Resume file: None
