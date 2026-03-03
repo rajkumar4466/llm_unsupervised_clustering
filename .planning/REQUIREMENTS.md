@@ -101,13 +101,50 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (To be filled during roadmap creation) | | |
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| TUNE-01 | Phase 2 | Pending |
+| TUNE-02 | Phase 2 | Pending |
+| TUNE-03 | Phase 2 | Pending |
+| TUNE-04 | Phase 2 | Pending |
+| TUNE-05 | Phase 2 | Pending |
+| EMBED-01 | Phase 2 | Pending |
+| EMBED-02 | Phase 2 | Pending |
+| EMBED-03 | Phase 2 | Pending |
+| EMBED-04 | Phase 2 | Pending |
+| CLUST-01 | Phase 3 | Pending |
+| CLUST-02 | Phase 3 | Pending |
+| CLUST-03 | Phase 3 | Pending |
+| CLUST-04 | Phase 3 | Pending |
+| CLUST-05 | Phase 3 | Pending |
+| VIS-01 | Phase 3 | Pending |
+| VIS-02 | Phase 3 | Pending |
+| VIS-03 | Phase 3 | Pending |
+| VIS-04 | Phase 3 | Pending |
+| VIS-05 | Phase 3 | Pending |
+| VIS-06 | Phase 3 | Pending |
+| AGENT-01 | Phase 4 | Pending |
+| AGENT-02 | Phase 4 | Pending |
+| AGENT-03 | Phase 4 | Pending |
+| AGENT-04 | Phase 4 | Pending |
+| AGENT-05 | Phase 4 | Pending |
+| AGENT-06 | Phase 4 | Pending |
+| ORCH-01 | Phase 4 | Pending |
+| ORCH-02 | Phase 4 | Pending |
+| ORCH-04 | Phase 4 | Pending |
+| INFER-01 | Phase 5 | Pending |
+| INFER-02 | Phase 5 | Pending |
+| INFER-03 | Phase 5 | Pending |
+| ORCH-03 | Phase 6 | Pending |
+| ORCH-05 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 30 total
-- Mapped to phases: 0
-- Unmapped: 30
+- v1 requirements: 38 total
+- Mapped to phases: 38
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-03*
-*Last updated: 2026-03-03 after initial definition*
+*Last updated: 2026-03-03 after roadmap creation*
