@@ -33,7 +33,7 @@
 - [x] **CLUST-01**: System can run K-Means clustering on embeddings with k-means++ initialization
 - [x] **CLUST-02**: System can determine optimal K via silhouette score sweep over K=5..30 range
 - [x] **CLUST-03**: System can evaluate cluster quality with silhouette score (internal), ARI and NMI (external, using held-out true labels)
-- [ ] **CLUST-04**: System can compare fine-tuned vs base model clustering metrics in a summary table
+- [x] **CLUST-04**: System can compare fine-tuned vs base model clustering metrics in a summary table
 - [x] **CLUST-05**: System saves K-Means model (centroids) to disk for inference
 
 ### Analysis & Visualization
@@ -41,7 +41,7 @@
 - [x] **VIS-01**: System can generate UMAP 2D projections of embeddings
 - [x] **VIS-02**: System can generate t-SNE 2D projections of embeddings
 - [x] **VIS-03**: System can produce side-by-side plots: discovered clusters vs true labels for both UMAP and t-SNE
-- [ ] **VIS-04**: System can extract and display top-10 TF-IDF terms per cluster for topic interpretation
+- [x] **VIS-04**: System can extract and display top-10 TF-IDF terms per cluster for topic interpretation
 - [x] **VIS-05**: System can plot training loss curve over steps
 - [x] **VIS-06**: System can display per-cluster document count histogram and purity analysis
 
@@ -124,12 +124,12 @@
 | CLUST-01 | Phase 3 | Complete |
 | CLUST-02 | Phase 3 | Complete |
 | CLUST-03 | Phase 3 | Complete |
-| CLUST-04 | Phase 3 | Pending |
+| CLUST-04 | Phase 3 | Complete (03-03) |
 | CLUST-05 | Phase 3 | Complete |
 | VIS-01 | Phase 3 | Complete |
 | VIS-02 | Phase 3 | Complete |
 | VIS-03 | Phase 3 | Complete |
-| VIS-04 | Phase 3 | Pending |
+| VIS-04 | Phase 3 | Complete (03-03) |
 | VIS-05 | Phase 3 | Complete |
 | VIS-06 | Phase 3 | Complete |
 | AGENT-04 | Phase 3 | Pending |

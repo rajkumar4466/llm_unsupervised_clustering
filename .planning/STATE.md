@@ -8,7 +8,7 @@ progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 11
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-03-03)
 ## Current Position
 
 Phase: 3 of 4 (Clustering + Analysis Agent)
-Plan: 3 of 4 in current phase
+Plan: 4 of 4 in current phase
 Status: In progress
-Last activity: 2026-03-03 — Plan 03-02 complete: Visualization toolkit (UMAP/t-SNE projections, cluster grid, loss curve, histogram)
+Last activity: 2026-03-03 — Plan 03-03 complete: Comparison pipeline (base-vs-fine-tuned, independent K sweeps, full artifact orchestration)
 
-Progress: [██████░░░░] 64%
+Progress: [███████░░░] 72%
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Progress: [██████░░░░] 64%
 | Phase 02-fine-tuning-embedding-agent P02 | 8 | 1 tasks | 1 files |
 | Phase 03-clustering-analysis-agent P01 | 2 | 2 tasks | 3 files |
 | Phase 03-clustering-analysis-agent P02 | 2 | 2 tasks | 3 files |
+| Phase 03-clustering-analysis-agent P03 | 2 | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,8 @@ Recent decisions affecting current work:
 - [Phase 03-01]: TF-IDF vectorizer fitted on raw text docs after clustering; embedding arrays never passed to TfidfVectorizer
 - [Phase 03-01]: get_feature_names_out() used throughout (get_feature_names() removed in sklearn 1.2)
 - [Phase 03-02]: UMAP uses metric=cosine for L2-normalized embeddings; t-SNE uses PCA pre-reduction to 50 dims; max_iter=1000 (not n_iter, removed in sklearn 1.8)
+- [Phase 03-03]: Each model selects its own optimal K from its own K sweep — sharing K across fine-tuned and base embeddings invalidates the comparison
+- [Phase 03-03]: run_full_comparison returns artifact paths dict so callers always know where outputs landed without reconstructing paths
 
 ### Pending Todos
 
@@ -94,5 +97,5 @@ None — Phase 2 Colab notebooks complete. Remaining work: Phase 2 agent definit
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 03-02-PLAN.md — visualization toolkit (UMAP/t-SNE projections, cluster grid, loss curve, histogram) complete
+Stopped at: Completed 03-03-PLAN.md — comparison pipeline (independent K sweeps, metrics CSV, KMeans pkl, UMAP/t-SNE plots, purity histogram) complete
 Resume file: None
