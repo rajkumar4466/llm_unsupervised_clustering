@@ -49,6 +49,7 @@ Progress: [██████░░░░] 64%
 
 *Updated after each plan completion*
 | Phase 02-fine-tuning-embedding-agent P02 | 8 | 1 tasks | 1 files |
+| Phase 03-clustering-analysis-agent P01 | 2 | 2 tasks | 3 files |
 | Phase 03-clustering-analysis-agent P02 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
@@ -77,6 +78,9 @@ Recent decisions affecting current work:
 - [Phase 02-02]: disable_adapter() context manager (not get_base_model()) for base embeddings — PEFT bug #430 confirmed
 - [Phase 02-02]: Sequential embedding extraction (fine-tuned then base) avoids peak VRAM from holding both arrays simultaneously
 - [Phase 02-02]: BATCH_SIZE=16 for inference (no gradients) vs BATCH_SIZE=2 for training
+- [Phase 03-01]: Optimal K selected by maximising ARI (external metric) not silhouette — silhouette is biased toward K=5-8 on 20 Newsgroups
+- [Phase 03-01]: TF-IDF vectorizer fitted on raw text docs after clustering; embedding arrays never passed to TfidfVectorizer
+- [Phase 03-01]: get_feature_names_out() used throughout (get_feature_names() removed in sklearn 1.2)
 - [Phase 03-02]: UMAP uses metric=cosine for L2-normalized embeddings; t-SNE uses PCA pre-reduction to 50 dims; max_iter=1000 (not n_iter, removed in sklearn 1.8)
 
 ### Pending Todos

@@ -30,11 +30,11 @@
 
 ### Clustering
 
-- [ ] **CLUST-01**: System can run K-Means clustering on embeddings with k-means++ initialization
-- [ ] **CLUST-02**: System can determine optimal K via silhouette score sweep over K=5..30 range
-- [ ] **CLUST-03**: System can evaluate cluster quality with silhouette score (internal), ARI and NMI (external, using held-out true labels)
+- [x] **CLUST-01**: System can run K-Means clustering on embeddings with k-means++ initialization
+- [x] **CLUST-02**: System can determine optimal K via silhouette score sweep over K=5..30 range
+- [x] **CLUST-03**: System can evaluate cluster quality with silhouette score (internal), ARI and NMI (external, using held-out true labels)
 - [ ] **CLUST-04**: System can compare fine-tuned vs base model clustering metrics in a summary table
-- [ ] **CLUST-05**: System saves K-Means model (centroids) to disk for inference
+- [x] **CLUST-05**: System saves K-Means model (centroids) to disk for inference
 
 ### Analysis & Visualization
 
@@ -121,11 +121,11 @@
 | EMBED-04 | Phase 2 | Complete |
 | AGENT-02 | Phase 2 | Pending |
 | AGENT-03 | Phase 2 | Pending |
-| CLUST-01 | Phase 3 | Pending |
-| CLUST-02 | Phase 3 | Pending |
-| CLUST-03 | Phase 3 | Pending |
+| CLUST-01 | Phase 3 | Complete |
+| CLUST-02 | Phase 3 | Complete |
+| CLUST-03 | Phase 3 | Complete |
 | CLUST-04 | Phase 3 | Pending |
-| CLUST-05 | Phase 3 | Pending |
+| CLUST-05 | Phase 3 | Complete |
 | VIS-01 | Phase 3 | Complete |
 | VIS-02 | Phase 3 | Complete |
 | VIS-03 | Phase 3 | Complete |
