@@ -13,6 +13,7 @@ import os
 
 import numpy as np
 from crewai.tools import tool
+from datasets import Dataset, DatasetDict
 from sklearn.datasets import fetch_20newsgroups
 
 
@@ -118,6 +119,26 @@ def _save_true_labels(filtered_corpus_path: str, output_dir: str) -> str:
     return path
 
 
+def _push_dataset_to_hub(contrastive_pairs_path: str, hf_repo_id: str) -> str:
+    """Push contrastive pairs dataset to HuggingFace Hub.
+
+    Reads contrastive_pairs.json, builds a HF Dataset with 'anchor' and 'positive'
+    columns, wraps in DatasetDict({"train": ...}), pushes to Hub.
+    Requires HF_TOKEN in environment or huggingface-cli login.
+    Returns the repo_id on success.
+    """
+    with open(contrastive_pairs_path, "r", encoding="utf-8") as f:
+        pairs = json.load(f)
+
+    ds = Dataset.from_dict({
+        "anchor": [p["anchor"] for p in pairs],
+        "positive": [p["positive"] for p in pairs],
+    })
+    dataset_dict = DatasetDict({"train": ds})
+    dataset_dict.push_to_hub(hf_repo_id, token=os.environ.get("HF_TOKEN"))
+    return hf_repo_id
+
+
 # ---------------------------------------------------------------------------
 # CrewAI @tool-decorated wrappers
 # The DataPrepAgent's LLM reads these docstrings to decide which tool to call.
@@ -175,3 +196,17 @@ def save_true_labels(filtered_corpus_path: str, output_dir: str) -> str:
     WARNING: This file must NEVER be imported by fine-tuning or embedding code.
     """
     return _save_true_labels(filtered_corpus_path, output_dir)
+
+
+@tool("Push Dataset to HuggingFace Hub")
+def push_dataset_to_hub(contrastive_pairs_path: str, hf_repo_id: str) -> str:
+    """Push the contrastive pairs dataset to HuggingFace Hub for Colab access.
+
+    Reads contrastive_pairs.json at contrastive_pairs_path, creates a HuggingFace
+    Dataset with 'anchor' and 'positive' columns, wraps in DatasetDict({"train": ...}),
+    and pushes to hf_repo_id on HuggingFace Hub.
+    Requires HF_TOKEN environment variable or prior huggingface-cli login.
+    Returns the repo_id on success.
+    Call this LAST after save_true_labels.
+    """
+    return _push_dataset_to_hub(contrastive_pairs_path, hf_repo_id)
