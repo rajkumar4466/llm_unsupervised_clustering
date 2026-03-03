@@ -24,11 +24,18 @@ class PipelineState(TypedDict, total=False):
     embedding_shape: Optional[tuple]          # (n_samples, hidden_dim) for validation
     embedding_variance: Optional[float]       # std() of fine-tuned embeddings (>0.01 = healthy)
 
-    # === Phase 3: Clustering artifacts (future) ===
-    cluster_labels_path: Optional[str]
-    cluster_model_path: Optional[str]
-    eval_metrics: Optional[dict]
-    plots_dir: Optional[str]
+    # === Phase 3: Clustering artifacts ===
+    kmeans_model_path: Optional[str]       # Path to saved KMeans .pkl file
+    cluster_labels_path: Optional[str]     # Path to cluster labels .npy file
+    optimal_k: Optional[int]              # Optimal K selected by ARI maximisation
+    metrics_table_path: Optional[str]     # Path to metrics_table.csv (comparison table)
+    plots_dir: Optional[str]              # Directory containing all Phase 3 PNGs
+    top_terms: Optional[str]             # JSON-serialized dict: cluster_id -> [terms]
+    overall_purity: Optional[float]      # Weighted overall cluster purity score
+
+    # Retained for backward compatibility with any prior Phase 3 plan references
+    cluster_model_path: Optional[str]     # Alias for kmeans_model_path (legacy)
+    eval_metrics: Optional[dict]          # Reserved for Phase 4 extended metrics
 
     # === Runtime flags ===
     error: Optional[str]
