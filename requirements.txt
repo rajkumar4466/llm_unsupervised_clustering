@@ -1,0 +1,8 @@
+langgraph==1.0.10
+crewai==1.9.3
+scikit-learn==1.8.0
+datasets
+huggingface_hub
+numpy
+python-dotenv
+pytest
