@@ -57,7 +57,12 @@ Plans:
   3. Silhouette score, ARI, and NMI against held-out true labels are computed and displayed for both fine-tuned and base model embeddings in a single comparison table
   4. UMAP and t-SNE 2D projections are generated; side-by-side plots show discovered clusters vs. true labels for both projection methods
   5. Top-10 TF-IDF terms per cluster are displayed; training loss curve is plotted; per-cluster document count and purity histogram is shown
-**Plans**: TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 03-01-PLAN.md — Clustering toolkit: K-sweep, metrics, model persistence, TF-IDF topic extraction
+- [ ] 03-02-PLAN.md — Visualization toolkit: UMAP/t-SNE projections, side-by-side plots, loss curve, histogram
+- [ ] 03-03-PLAN.md — Comparison pipeline: base vs fine-tuned orchestration, metrics table, full analysis workflow
+- [ ] 03-04-PLAN.md — CrewAI agents (ClusteringAgent, AnalysisAgent) and LangGraph node wrappers
 
 ### Phase 4: Inference + Advanced Orchestration
 **Goal**: InferenceAgent classifies new documents; LangGraph conditional routing and checkpoint-resume are functional; the full end-to-end pipeline is validated
@@ -80,5 +85,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation + Data Agent | 0/3 | Planning complete | - |
 | 2. Fine-Tuning + Embedding Agent (Colab) | 0/TBD | Not started | - |
-| 3. Clustering + Analysis Agent | 0/TBD | Not started | - |
+| 3. Clustering + Analysis Agent | 0/4 | Planning complete | - |
 | 4. Inference + Advanced Orchestration | 0/TBD | Not started | - |
