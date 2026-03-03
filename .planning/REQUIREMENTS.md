@@ -7,10 +7,10 @@
 
 ### Data Pipeline
 
-- [ ] **DATA-01**: System can load 20 Newsgroups dataset with headers, footers, and quotes stripped to prevent metadata leakage
-- [ ] **DATA-02**: System can clean and filter texts (normalize whitespace, filter documents <20 words, truncate to 256 words)
-- [ ] **DATA-03**: System can generate contrastive pairs by splitting each document at midpoint into (anchor, positive) halves
-- [ ] **DATA-04**: System holds out true labels for evaluation only — never used in training
+- [x] **DATA-01**: System can load 20 Newsgroups dataset with headers, footers, and quotes stripped to prevent metadata leakage
+- [x] **DATA-02**: System can clean and filter texts (normalize whitespace, filter documents <20 words, truncate to 256 words)
+- [x] **DATA-03**: System can generate contrastive pairs by splitting each document at midpoint into (anchor, positive) halves
+- [x] **DATA-04**: System holds out true labels for evaluation only — never used in training
 - [ ] **DATA-05**: System pushes preprocessed dataset to HuggingFace Hub so Colab notebooks can load_dataset() directly without manual file transfer
 
 ### Model Fine-Tuning
@@ -102,10 +102,10 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
+| DATA-02 | Phase 1 | Complete |
+| DATA-03 | Phase 1 | Complete |
+| DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Pending |
 | AGENT-01 | Phase 1 | Pending |
 | ORCH-01 | Phase 1 | Complete (01-01) |
