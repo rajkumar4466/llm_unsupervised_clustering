@@ -29,7 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Filtered corpus contains only documents >= 20 words, truncated to 256 words; contrastive pairs (anchor, positive) are generated from document midpoint splits
   4. True labels are held in a separate file never touched by training code
   5. Preprocessed dataset is pushed to HuggingFace Hub and `load_dataset("<repo>")` in a fresh Colab session returns the correct split with correct columns
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — PipelineState TypedDict, StateGraph scaffold, config, requirements
+- [ ] 01-02-PLAN.md — Data preprocessing tools (load, filter, pairs, labels) with tests
+- [ ] 01-03-PLAN.md — CrewAI DataPrepAgent, HF Hub push, main.py entry point
 
 ### Phase 2: Fine-Tuning + Embedding Agent (Colab)
 **Goal**: FineTuneAgent and EmbeddingAgent run as LangGraph nodes; Mistral-7B is contrastively fine-tuned on T4 and base + fine-tuned embeddings are saved for downstream phases
@@ -74,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Data Agent | 0/TBD | Not started | - |
+| 1. Foundation + Data Agent | 0/3 | Planning complete | - |
 | 2. Fine-Tuning + Embedding Agent (Colab) | 0/TBD | Not started | - |
 | 3. Clustering + Analysis Agent | 0/TBD | Not started | - |
 | 4. Inference + Advanced Orchestration | 0/TBD | Not started | - |
