@@ -11,6 +11,7 @@
 - [ ] **DATA-02**: System can clean and filter texts (normalize whitespace, filter documents <20 words, truncate to 256 words)
 - [ ] **DATA-03**: System can generate contrastive pairs by splitting each document at midpoint into (anchor, positive) halves
 - [ ] **DATA-04**: System holds out true labels for evaluation only — never used in training
+- [ ] **DATA-05**: System pushes preprocessed dataset to HuggingFace Hub so Colab notebooks can load_dataset() directly without manual file transfer
 
 ### Model Fine-Tuning
 
@@ -76,8 +77,8 @@
 
 ### Extended Data
 
-- **DATA-05**: System accepts any HuggingFace dataset or local text directory (multi-corpus pluggability)
-- **DATA-06**: System can compare clustering results across multiple datasets
+- **DATA-06**: System accepts any HuggingFace dataset or local text directory (multi-corpus pluggability)
+- **DATA-07**: System can compare clustering results across multiple datasets
 
 ### Extended Analysis
 
@@ -105,6 +106,10 @@
 | DATA-02 | Phase 1 | Pending |
 | DATA-03 | Phase 1 | Pending |
 | DATA-04 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Pending |
+| AGENT-01 | Phase 1 | Pending |
+| ORCH-01 | Phase 1 | Pending |
+| ORCH-02 | Phase 1 | Pending |
 | TUNE-01 | Phase 2 | Pending |
 | TUNE-02 | Phase 2 | Pending |
 | TUNE-03 | Phase 2 | Pending |
@@ -114,6 +119,8 @@
 | EMBED-02 | Phase 2 | Pending |
 | EMBED-03 | Phase 2 | Pending |
 | EMBED-04 | Phase 2 | Pending |
+| AGENT-02 | Phase 2 | Pending |
+| AGENT-03 | Phase 2 | Pending |
 | CLUST-01 | Phase 3 | Pending |
 | CLUST-02 | Phase 3 | Pending |
 | CLUST-03 | Phase 3 | Pending |
@@ -125,26 +132,21 @@
 | VIS-04 | Phase 3 | Pending |
 | VIS-05 | Phase 3 | Pending |
 | VIS-06 | Phase 3 | Pending |
-| AGENT-01 | Phase 4 | Pending |
-| AGENT-02 | Phase 4 | Pending |
-| AGENT-03 | Phase 4 | Pending |
-| AGENT-04 | Phase 4 | Pending |
-| AGENT-05 | Phase 4 | Pending |
+| AGENT-04 | Phase 3 | Pending |
+| AGENT-05 | Phase 3 | Pending |
+| INFER-01 | Phase 4 | Pending |
+| INFER-02 | Phase 4 | Pending |
+| INFER-03 | Phase 4 | Pending |
 | AGENT-06 | Phase 4 | Pending |
-| ORCH-01 | Phase 4 | Pending |
-| ORCH-02 | Phase 4 | Pending |
+| ORCH-03 | Phase 4 | Pending |
 | ORCH-04 | Phase 4 | Pending |
-| INFER-01 | Phase 5 | Pending |
-| INFER-02 | Phase 5 | Pending |
-| INFER-03 | Phase 5 | Pending |
-| ORCH-03 | Phase 6 | Pending |
-| ORCH-05 | Phase 6 | Pending |
+| ORCH-05 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 38 total
-- Mapped to phases: 38
+- v1 requirements: 39 total
+- Mapped to phases: 39
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-03*
-*Last updated: 2026-03-03 after roadmap creation*
+*Last updated: 2026-03-03 after roadmap revision — added DATA-05 (HF Hub push); restructured from 6 phases to 4 with agents built from Phase 1*
