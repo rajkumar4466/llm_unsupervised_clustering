@@ -23,10 +23,10 @@
 
 ### Embedding
 
-- [ ] **EMBED-01**: System can extract embeddings from fine-tuned model via mean-pooled last hidden states with attention masking
-- [ ] **EMBED-02**: System can extract embeddings from base model (LoRA disabled) for comparison baseline
-- [ ] **EMBED-03**: System can L2-normalize all embeddings for cosine-compatible clustering
-- [ ] **EMBED-04**: System saves embeddings as numpy arrays to disk for downstream consumption
+- [x] **EMBED-01**: System can extract embeddings from fine-tuned model via mean-pooled last hidden states with attention masking
+- [x] **EMBED-02**: System can extract embeddings from base model (LoRA disabled) for comparison baseline
+- [x] **EMBED-03**: System can L2-normalize all embeddings for cosine-compatible clustering
+- [x] **EMBED-04**: System saves embeddings as numpy arrays to disk for downstream consumption
 
 ### Clustering
 
@@ -115,10 +115,10 @@
 | TUNE-03 | Phase 2 | Pending |
 | TUNE-04 | Phase 2 | Pending |
 | TUNE-05 | Phase 2 | Pending |
-| EMBED-01 | Phase 2 | Pending |
-| EMBED-02 | Phase 2 | Pending |
-| EMBED-03 | Phase 2 | Pending |
-| EMBED-04 | Phase 2 | Pending |
+| EMBED-01 | Phase 2 | Complete |
+| EMBED-02 | Phase 2 | Complete |
+| EMBED-03 | Phase 2 | Complete |
+| EMBED-04 | Phase 2 | Complete |
 | AGENT-02 | Phase 2 | Pending |
 | AGENT-03 | Phase 2 | Pending |
 | CLUST-01 | Phase 3 | Pending |

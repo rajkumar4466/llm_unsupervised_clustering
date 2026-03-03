@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-03T21:33:10.267Z"
+last_updated: "2026-03-03T22:05:52.923Z"
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 11
-  completed_plans: 3
+  completed_plans: 6
 ---
 
 # Project State
@@ -18,35 +18,37 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-03)
 
 **Core value:** Given any collection of unlabeled text, automatically discover meaningful topic groups and classify new documents — with measurably better quality than baseline embeddings.
-**Current focus:** Phase 1 - Foundation + Data Agent
+**Current focus:** Phase 2 - Fine-Tuning + Embedding Agent
 
 ## Current Position
 
-Phase: 1 of 4 (Foundation + Data Agent)
-Plan: 2 of 3 in current phase
+Phase: 2 of 4 (Fine-Tuning + Embedding Agent)
+Plan: 3 of 4 in current phase
 Status: In progress
-Last activity: 2026-03-03 — Plan 01-02 complete: @tool-decorated data preprocessing functions with unit tests
+Last activity: 2026-03-03 — Plan 02-02 complete: Colab embedding extraction notebook with disable_adapter() dual extraction, saving both .npy to Drive
 
-Progress: [██░░░░░░░░] 17%
+Progress: [████░░░░░░] 45%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 3.5 min
-- Total execution time: 0.12 hours
+- Total plans completed: 5
+- Average duration: 6.4 min
+- Total execution time: 0.53 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation-data-agent | 2 | 7 min | 3.5 min |
+| 01-foundation-data-agent | 3 | 7 min | 2.3 min |
+| 02-fine-tuning-embedding-agent | 2 | 18 min | 9 min |
 
 **Recent Trend:**
-- Last 5 plans: 5 min, 2 min
-- Trend: fast
+- Last 5 plans: 5 min, 2 min, 10 min, 8 min
+- Trend: steady
 
 *Updated after each plan completion*
+| Phase 02-fine-tuning-embedding-agent P02 | 8 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -64,6 +66,16 @@ Recent decisions affecting current work:
 - [01-01]: All Optional fields must be explicitly passed as None in graph.invoke() initial state — TypedDict has no runtime defaults
 - [Phase 01-foundation-data-agent]: Plain-function-core pattern: _private functions hold @tool logic, tested directly without CrewAI overhead
 - [Phase 01-foundation-data-agent]: Secondary 10-word-per-half filter in generate_contrastive_pairs ensures semantic richness of training pairs
+- [02-01]: Subclass transformers.Trainer (NOT SFTTrainer) for InfoNCE — SFTTrainer forces causal LM loss
+- [02-01]: model_accepts_loss_kwargs = False to prevent gradient accumulation inaccuracies
+- [02-01]: SMOKE_TEST flag gates full training — 10 steps verify loss decreases and VRAM < 14GB
+- [02-01]: EmbeddingVarianceCallback stops training if std < 0.01 (collapse detection)
+- [02-02]: disable_adapter() context manager (not get_base_model()) for base embeddings — PEFT bug #430 confirmed
+- [02-02]: Sequential extraction: fine-tuned first, save, then base — avoids holding both arrays in VRAM simultaneously
+- [02-02]: BATCH_SIZE=16 for inference (no gradients) vs BATCH_SIZE=2 for training
+- [Phase 02-02]: disable_adapter() context manager (not get_base_model()) for base embeddings — PEFT bug #430 confirmed
+- [Phase 02-02]: Sequential embedding extraction (fine-tuned then base) avoids peak VRAM from holding both arrays simultaneously
+- [Phase 02-02]: BATCH_SIZE=16 for inference (no gradients) vs BATCH_SIZE=2 for training
 
 ### Pending Todos
 
@@ -71,11 +83,10 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 2: InfoNCE custom compute_loss override in TRL Trainer subclass is the most novel technical component; plan for iteration and validate via 10-step smoke test before full training run.
-- Phase 2: LangGraph 1.0 + CrewAI 1.9 integration pattern (Crew.kickoff() -> state update) needs verification before writing node wrappers for FineTuneAgent and EmbeddingAgent. Run /gsd:research-phase for Phase 2 if blocked.
+None — Phase 2 Colab notebooks complete. Remaining work: Phase 2 agent definitions (02-03) and LangGraph nodes (02-04).
 
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 01-02-PLAN.md — data tools (@tool-decorated functions + unit tests) complete
+Stopped at: Completed 02-02-PLAN.md — embedding extraction notebook (disable_adapter dual extraction + .npy save) complete
 Resume file: None
