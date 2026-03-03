@@ -56,8 +56,8 @@
 - [ ] **AGENT-01**: CrewAI DataPrepAgent handles data loading, preprocessing, and contrastive pair generation
 - [ ] **AGENT-02**: CrewAI FineTuneAgent manages model loading, LoRA setup, and contrastive training
 - [ ] **AGENT-03**: CrewAI EmbeddingAgent extracts embeddings from both base and fine-tuned models
-- [ ] **AGENT-04**: CrewAI ClusteringAgent runs K-Means, optimal-K selection, and evaluation
-- [ ] **AGENT-05**: CrewAI AnalysisAgent produces visualizations and topic interpretation
+- [x] **AGENT-04**: CrewAI ClusteringAgent runs K-Means, optimal-K selection, and evaluation
+- [x] **AGENT-05**: CrewAI AnalysisAgent produces visualizations and topic interpretation
 - [ ] **AGENT-06**: CrewAI InferenceAgent handles new document classification
 
 ### Workflow Orchestration
@@ -132,8 +132,8 @@
 | VIS-04 | Phase 3 | Complete (03-03) |
 | VIS-05 | Phase 3 | Complete |
 | VIS-06 | Phase 3 | Complete |
-| AGENT-04 | Phase 3 | Pending |
-| AGENT-05 | Phase 3 | Pending |
+| AGENT-04 | Phase 3 | Complete |
+| AGENT-05 | Phase 3 | Complete |
 | INFER-01 | Phase 4 | Pending |
 | INFER-02 | Phase 4 | Pending |
 | INFER-03 | Phase 4 | Pending |

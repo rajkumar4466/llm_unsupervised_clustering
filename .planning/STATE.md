@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-03-03T22:17:13.489Z"
+status: in_progress
+last_updated: "2026-03-03T22:27:33Z"
 progress:
-  total_phases: 3
-  completed_phases: 2
+  total_phases: 4
+  completed_phases: 3
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-03)
 
 **Core value:** Given any collection of unlabeled text, automatically discover meaningful topic groups and classify new documents — with measurably better quality than baseline embeddings.
-**Current focus:** Phase 3 - Clustering + Analysis Agent
+**Current focus:** Phase 4 - Inference + Advanced Orchestration
 
 ## Current Position
 
-Phase: 3 of 4 (Clustering + Analysis Agent)
-Plan: 4 of 4 in current phase
-Status: In progress
-Last activity: 2026-03-03 — Plan 03-03 complete: Comparison pipeline (base-vs-fine-tuned, independent K sweeps, full artifact orchestration)
+Phase: 3 of 4 complete (Clustering + Analysis Agent)
+Plan: Phase 3 complete — 4 of 4 plans done
+Status: Phase 3 complete; advancing to Phase 4
+Last activity: 2026-03-03 — Plan 03-04 complete: ClusteringAgent + AnalysisAgent CrewAI wrappers, clustering_node + analysis_node LangGraph nodes, 13 tests
 
-Progress: [███████░░░] 72%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
@@ -52,6 +52,7 @@ Progress: [███████░░░] 72%
 | Phase 03-clustering-analysis-agent P01 | 2 | 2 tasks | 3 files |
 | Phase 03-clustering-analysis-agent P02 | 2 | 2 tasks | 3 files |
 | Phase 03-clustering-analysis-agent P03 | 2 | 1 tasks | 2 files |
+| Phase 03-clustering-analysis-agent P04 | 4 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,9 @@ Recent decisions affecting current work:
 - [Phase 03-02]: UMAP uses metric=cosine for L2-normalized embeddings; t-SNE uses PCA pre-reduction to 50 dims; max_iter=1000 (not n_iter, removed in sklearn 1.8)
 - [Phase 03-03]: Each model selects its own optimal K from its own K sweep — sharing K across fine-tuned and base embeddings invalidates the comparison
 - [Phase 03-03]: run_full_comparison returns artifact paths dict so callers always know where outputs landed without reconstructing paths
+- [Phase 03-04]: Artifact validation in LangGraph node (not inside CrewAI agent) — prevents hallucination where agent reports success without calling tools (Research Pitfall 5)
+- [Phase 03-04]: json_dict-then-raw fallback parsing pattern handles both structured and prose CrewAI outputs without crashing
+- [Phase 03-04]: os.environ.setdefault for test API key avoids overriding real credentials while enabling agent instantiation in CI
 
 ### Pending Todos
 
@@ -92,10 +96,10 @@ None yet.
 
 ### Blockers/Concerns
 
-None — Phase 2 Colab notebooks complete. Remaining work: Phase 2 agent definitions (02-03) and LangGraph nodes (02-04).
+None — Phase 3 complete. All 4 plans done. Phase 4 (inference + orchestration) is next.
 
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 03-03-PLAN.md — comparison pipeline (independent K sweeps, metrics CSV, KMeans pkl, UMAP/t-SNE plots, purity histogram) complete
+Stopped at: Completed 03-04-PLAN.md — ClusteringAgent + AnalysisAgent CrewAI wrappers with @tool-decorated pure Python functions; clustering_node + analysis_node LangGraph nodes with post-kickoff artifact validation; 13 tests all passing; Phase 3 complete
 Resume file: None
