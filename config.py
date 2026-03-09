@@ -1,8 +1,11 @@
 # Centralized configuration constants for the LLM Unsupervised Clustering pipeline.
-# Set HF_REPO_ID to your actual HuggingFace username and repo name before running.
+# Set HF_REPO_ID in .env to your actual HuggingFace username and repo name before running.
+
+import os
 
 # HuggingFace Hub repository for pushing the preprocessed dataset
-HF_REPO_ID = "your-username/20ng-contrastive"
+# Reads from HF_REPO_ID in .env; falls back to placeholder if unset
+HF_REPO_ID = os.environ.get("HF_REPO_ID", "rajkumar4466/20ng-contrastive")
 
 # Local directory paths (relative to project root)
 DATA_DIR = "data"
